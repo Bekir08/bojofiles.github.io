@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dosya.co - 2030 Modeli Dosya Paylaşımı</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #3b82f6;
+            --accent: #7c3aed;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+        
+        .hero-image {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero-image img {
+            width: 100%;
+            display: block;
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            max-width: 1000px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-header h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+        
+        .file-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .file-list {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .file-list th, .file-list td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .file-list th {
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+        }
+        
+        .file-list th:hover {
+            color: var(--dark);
+        }
+        
+        .file-list tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .file-list tr:hover {
+            background: #f8fafc;
+        }
+        
+        .file-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .file-icon.pdf {
+            background: var(--error);
+        }
+        
+        .file-icon.doc {
+            background: var(--primary);
+        }
+        
+        .file-icon.img {
+            background: var(--success);
+        }
+        
+        .file-icon.zip {
+            background: var(--warning);
+        }
+        
+        .file-size {
+            color: var(--gray);
+        }
+        
+        .file-actions-cell {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .file-action-btn {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        .file-action-btn:hover {
+            color: var(--primary);
+        }
+        
+        /* Upload Section */
+        .upload-section {
+            padding: 60px 0;
+            text-align: center;
+            background: white;
+        }
+        
+        .upload-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .upload-area {
+            border: 3px dashed var(--secondary);
+            border-radius: 20px;
+            padding: 60px 40px;
+            background: rgba(59, 130, 246, 0.05);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+        
+        .upload-area.active {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: var(--accent);
+        }
+        
+        .upload-area:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        .upload-icon {
+            font-size: 60px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .upload-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .upload-text p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .upload-progress {
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .uploaded-files {
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .uploaded-file {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .uploaded-file-icon {
+            margin-right: 15px;
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .uploaded-file-info {
+            flex: 1;
+        }
+        
+        .uploaded-file-name {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .uploaded-file-size {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .uploaded-file-status {
+            color: var(--success);
+            font-weight: 500;
+        }
+        
+        /* Features */
+        .features {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 28px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .feature-card p {
+            color: var(--gray);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 2000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+        
+        .toast.error {
+            border-left: 4px solid var(--error);
+        }
+        
+        .toast-icon {
+            font-size: 24px;
+        }
+        
+        .toast.success .toast-icon {
+            color: var(--success);
+        }
+        
+        .toast.error .toast-icon {
+            color: var(--error);
+        }
+        
+        .toast-content {
+            flex: 1;
+        }
+        
+        .toast-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .toast-message {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .close-toast {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--gray);
+            cursor: pointer;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .file-actions {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .file-list {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Dosya.co</span>
+                </a>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#">Ana Sayfa</a></li>
+                        <li><a href="#">Dosyalarım</a></li>
+                        <li><a href="#">Paylaşılanlar</a></li>
+                        <li><a href="#">Yedekler</a></li>
+                        <li><a href="#">Ayarlar</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="auth-buttons">
+                    <button class="btn btn-outline"><i class="fas fa-bell"></i> Bildirimler</button>
+                    <button class="btn btn-primary"><i class="fas fa-user"></i> Profilim</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>2030 Modeli Dosya Paylaşım Deneyimi</h1>
+            <p>Dosyalarınızı güvenle saklayın, paylaşın ve yönetin. Yapay zeka destekli dosya yönetimi ile geleceğin bulut depolama hizmeti.</p>
+            
+            <div class="hero-buttons">
+                <button class="btn btn-primary" id="heroUploadBtn"><i class="fas fa-upload"></i> Dosya Yükle</button>
+                <button class="btn btn-outline" id="heroShareBtn"><i class="fas fa-share-alt"></i> Paylaş</button>
+            </div>
+            
+            <div class="hero-image">
+                <img src="https://placehold.co/900x500/2563eb/ffffff/png?text=Dosya.co+2030+Modeli" alt="Dosya.co 2030 Modeli">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Dashboard -->
+    <div class="container">
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <h2>Son Dosyalarım</h2>
+                <div class="file-actions">
+                    <button class="btn btn-outline" id="refreshBtn"><i class="fas fa-sync-alt"></i> Yenile</button>
+                    <button class="btn btn-primary" id="newFileBtn"><i class="fas fa-plus"></i> Yeni</button>
+                </div>
+            </div>
+            
+            <table class="file-list">
+                <thead>
+                    <tr>
+                        <th>İsim</th>
+                        <th>Boyut</th>
+                        <th>Son Düzenleme</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="file-name">
+                                <div class="file-icon doc">
+                                    <i class="fas fa-file-word"></i>
+                                </div>
+                                <div>
+                                    <div>Proje Raporu.docx</div>
+                                    <div class="file-size">Yapay Zeka ile düzenlendi</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>2.4 MB</td>
+                        <td>2 saat önce</td>
+                        <td>
+                            <div class="file-actions-cell">
+                                <button class="file-action-btn" data-file="Proje Raporu.docx"><i class="fas fa-download"></i></button>
+                                <button class="file-action-btn" data-file="Proje Raporu.docx"><i class="fas fa-share-alt"></i></button>
+                                <button class="file-action-btn" data-file="Proje Raporu.docx"><i class="fas fa-ellipsis-v"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="file-name">
+                                <div class="file-icon pdf">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <div>
+                                    <div>Sunum.pdf</div>
+                                    <div class="file-size">3 kişiyle paylaşıldı</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>5.1 MB</td>
+                        <td>Dün</td>
+                        <td>
+                            <div class="file-actions-cell">
+                                <button class="file-action-btn" data-file="Sunum.pdf"><i class="fas fa-download"></i></button>
+                                <button class="file-action-btn" data-file="Sunum.pdf"><i class="fas fa-share-alt"></i></button>
+                                <button class="file-action-btn" data-file="Sunum.pdf"><i class="fas fa-ellipsis-v"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="file-name">
+                                <div class="file-icon img">
+                                    <i class="fas fa-file-image"></i>
+                                </div>
+                                <div>
+                                    <div>Proje Resimleri.zip</div>
+                                    <div class="file-size">Yapay Zeka ile düzenlendi</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>124 MB</td>
+                        <td>3 gün önce</td>
+                        <td>
+                            <div class="file-actions-cell">
+                                <button class="file-action-btn" data-file="Proje Resimleri.zip"><i class="fas fa-download"></i></button>
+                                <button class="file-action-btn" data-file="Proje Resimleri.zip"><i class="fas fa-share-alt"></i></button>
+                                <button class="file-action-btn" data-file="Proje Resimleri.zip"><i class="fas fa-ellipsis-v"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="file-name">
+                                <div class="file-icon zip">
+                                    <i class="fas fa-file-archive"></i>
+                                </div>
+                                <div>
+                                    <div>Veri Yedekleri.zip</div>
+                                    <div class="file-size">Otomatik yedekleme</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>512 MB</td>
+                        <td>1 hafta önce</td>
+                        <td>
+                            <div class="file-actions-cell">
+                                <button class="file-action-btn" data-file="Veri Yedekleri.zip"><i class="fas fa-download"></i></button>
+                                <button class="file-action-btn" data-file="Veri Yedekleri.zip"><i class="fas fa-share-alt"></i></button>
+                                <button class="file-action-btn" data-file="Veri Yedekleri.zip"><i class="fas fa-ellipsis-v"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Upload Section -->
+    <section class="upload-section">
+        <div class="container">
+            <div class="upload-container">
+                <div class="section-title">
+                    <h2>Dosyalarınızı Yükleyin</h2>
+                    <p>2030 modeli dosya yükleme deneyimini hemen yaşayın</p>
+                </div>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="upload-text">
+                        <h3>Sürükle & Bırak</h3>
+                        <p>Dosyalarınızı bu alana sürükleyip bırakarak anında yükleyin</p>
+                    </div>
+                    <button class="btn btn-primary" id="browseBtn">Dosya Seç</button>
+                    <input type="file" id="fileInput" class="file-input" multiple>
+                </div>
+                
+                <div class="upload-progress" id="uploadProgress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="progressStatus">Yükleniyor...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                </div>
+                
+                <div class="uploaded-files" id="uploadedFiles">
+                    <!-- Uploaded files will appear here -->
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Devrimci Özellikler</h2>
+                <p>2030 modeli Dosya.co, dosya yönetiminde yeni bir çağ başlatıyor</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Yapay Zeka Destekli</h3>
+                    <p>Dosyalarınızı otomatik olarak düzenleyen, etiketleyen ve öneriler sunan yapay zeka teknolojisi</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Sınırsız Hız</h3>
+                    <p>Yeni nesil aktarım protokolleri ile saniyede 1GB dosya indirme ve yükleme hızı</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Gelişmiş Güvenlik</h3>
+                    <p>Kuantum şifreleme teknolojisi ile dosyalarınızı geleceğin tehditlerine karşı koruyun</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Dosya.co</h3>
+                    <p>2030 modeli dosya paylaşım ve depolama çözümleri ile geleceği deneyimleyin.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Hizmetler</h3>
+                    <ul>
+                        <li><a href="#">Dosya Paylaşım</a></li>
+                        <li><a href="#">Bulut Depolama</a></li>
+                        <li><a href="#">Takım Çalışması</a></li>
+                        <li><a href="#">Yedekleme Çözümleri</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Destek</h3>
+                    <ul>
+                        <li><a href="#">Yardım Merkezi</a></li>
+                        <li><a href="#">İletişim</a></li>
+                        <li><a href="#">SSS</a></li>
+                        <li><a href="#">Gizlilik Politikası</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>İndir</h3>
+                    <ul>
+                        <li><a href="#">iOS Uygulaması</a></li>
+                        <li><a href="#">Android Uygulaması</a></li>
+                        <li><a href="#">Masaüstü Uygulaması</a></li>
+                        <li><a href="#">Tarayıcı Eklentisi</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Dosya.co - Tüm hakları saklıdır. 2030 Modeli</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Toast Notification -->
+    <div class="toast success" id="successToast">
+        <div class="toast-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="toast-content">
+            <div class="toast-title">Başarılı!</div>
+            <div class="toast-message">Dosyalarınız başarıyla yüklendi.</div>
+        </div>
+        <button class="close-toast">&times;</button>
+    </div>
+    
+    <div class="toast error" id="errorToast">
+        <div class="toast-icon">
+            <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <div class="toast-content">
+            <div class="toast-title">Hata!</div>
+            <div class="toast-message">Dosya yüklenirken bir hata oluştu.</div>
+        </div>
+        <button class="close-toast">&times;</button>
+    </div>
+    
+    <script>
+        // DOM Elements
+        const browseBtn = document.getElementById('browseBtn');
+        const fileInput = document.getElementById('fileInput');
+        const uploadArea = document.getElementById('uploadArea');
+        const uploadProgress = document.getElementById('uploadProgress');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressStatus = document.getElementById('progressStatus');
+        const uploadedFiles = document.getElementById('uploadedFiles');
+        const successToast = document.getElementById('successToast');
+        const errorToast = document.getElementById('errorToast');
+        const closeToastButtons = document.querySelectorAll('.close-toast');
+        const heroUploadBtn = document.getElementById('heroUploadBtn');
+        const heroShareBtn = document.getElementById('heroShareBtn');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const newFileBtn = document.getElementById('newFileBtn');
+        const fileActionButtons = document.querySelectorAll('.file-action-btn');
+        
+        // Event Listeners
+        browseBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', handleFileUpload);
+        
+        // Hero buttons
+        heroUploadBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        heroShareBtn.addEventListener('click', () => {
+            showToast(successToast, 'Paylaşım bağlantısı oluşturuldu!');
+        });
+        
+        // Dashboard buttons
+        refreshBtn.addEventListener('click', () => {
+            showToast(successToast, 'Dosya listesi yenilendi!');
+        });
+        
+        newFileBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        // File action buttons
+        fileActionButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                const fileName = this.getAttribute('data-file');
+                
+                if (icon.classList.contains('fa-download')) {
+                    showToast(successToast, `${fileName} indiriliyor...`);
+                } else if (icon.classList.contains('fa-share-alt')) {
+                    showToast(successToast, `${fileName} paylaşım bağlantısı oluşturuldu!`);
+                } else if (icon.classList.contains('fa-ellipsis-v')) {
+                    showToast(successToast, `${fileName} için diğer seçenekler gösteriliyor...`);
+                }
+            });
+        });
+        
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('active');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('active');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('active');
+            
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                handleFileUpload();
+            }
+        });
+        
+        // Close toast buttons
+        closeToastButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const toast = button.closest('.toast');
+                toast.classList.remove('show');
+            });
+        });
+        
+        // File upload function
+        function handleFileUpload() {
+            if (!fileInput.files.length) return;
+            
+            const files = fileInput.files;
+            uploadProgress.style.display = 'block';
+            
+            // Simulate upload process
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 5;
+                progressFill.style.width = `${progress}%`;
+                progressPercent.textContent = `${progress}%`;
+                
+                if (progress === 100) {
+                    clearInterval(interval);
+                    progressStatus.textContent = 'Yükleme tamamlandı';
+                    
+                    // Show success toast
+                    showToast(successToast, 'Dosyalarınız başarıyla yüklendi!');
+                    
+                    // Add uploaded files to list
+                    addUploadedFiles(files);
+                    
+                    // Reset after 2 seconds
+                    setTimeout(() => {
+                        uploadProgress.style.display = 'none';
+                        progressFill.style.width = '0%';
+                        progressPercent.textContent = '0%';
+                        progressStatus.textContent = 'Yükleniyor...';
+                    }, 2000);
+                }
+            }, 100);
+        }
+        
+        // Add uploaded files to list
+        function addUploadedFiles(files) {
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const fileElement = document.createElement('div');
+                fileElement.className = 'uploaded-file';
+                
+                // Format file size
+                const fileSize = formatFileSize(file.size);
+                
+                fileElement.innerHTML = `
+                    <div class="uploaded-file-icon">
+                        <i class="fas fa-file"></i>
+                    </div>
+                    <div class="uploaded-file-info">
+                        <div class="uploaded-file-name">${file.name}</div>
+                        <div class="uploaded-file-size">${fileSize}</div>
+                    </div>
+                    <div class="uploaded-file-status">
+                        <i class="fas fa-check-circle"></i> Yüklendi
+                    </div>
+                `;
+                
+                uploadedFiles.appendChild(fileElement);
+            }
+        }
+        
+        // Format file size to readable format
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        // Show toast notification
+        function showToast(toastElement, message = '') {
+            if (message) {
+                const messageElement = toastElement.querySelector('.toast-message');
+                messageElement.textContent = message;
+            }
+            
+            toastElement.classList.add('show');
+            
+            setTimeout(() => {
+                toastElement.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
